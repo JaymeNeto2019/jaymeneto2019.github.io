@@ -94,3 +94,59 @@ footer { background: #ede8e3; border-top: 1px solid var(--rule); padding: 24px 0
 }
 @media (max-width: 390px) { .small { font-size: .74rem; padding: 8px; gap: 7px } .bar { gap: 5px } .hero h1 { font-size: 2.85rem } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *,*::after,*::before { transition: none !important } }
+
+/* Agendamento e abertura */
+header .small,.primary { background: #715610; color: #fffaf8; border-color: #715610 }
+.hero { background: #302923; width: 100%; max-width: none; padding: 0; gap: 0; grid-template-columns: 1fr 1fr; color: var(--paper) }
+.hero-copy { padding: clamp(38px,6vw,96px) 8% clamp(38px,6vw,96px) max(11%,calc((100vw - 1280px)/2)) }
+.hero h1 { font-size: clamp(3.85rem,7.4vw,7.6rem) }
+.hero em,.hero .label { color: #ebd69a }
+.hero .lead { color: #eee5df }
+.hero .primary { color: #302923; background: #efdca9; border-color: #efdca9; font-weight: 600 }
+.hero .primary:hover { background: white }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px }
+.hero-actions > a:last-child { font-size: .86rem; color: var(--paper) }
+.cover img { height: clamp(450px,41vw,660px); object-position: center 29% }
+.cover figcaption { position: absolute; inset: auto 18px 15px; background: #fffaf8ee; color: var(--ink); padding: 10px 15px; border: 0 }
+.contact-dock { position: fixed; bottom: max(16px,env(safe-area-inset-bottom)); right: 3%; z-index: 5; display: flex; background: var(--paper); border: 1px solid #968767; box-shadow: 0 4px 20px #30292324 }
+.contact-dock a { padding: 12px 15px; text-decoration: none; font-size: .82rem }
+.contact-dock a:last-child { background: #594510; color: white }
+footer { padding-bottom: 86px }
+.service-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px }
+.service-grid article { border-top: 2px solid var(--gold); padding: 22px 0 0; display: flex; flex-flow: column }
+.service-grid h3 { font-size: clamp(1.55rem,2.1vw,2.3rem) }
+.service-grid p { color: var(--muted); flex: 1 }
+.service-grid a,.credit,.rating a { font-size: .85rem }
+.services { background: #f2ede8 }
+.gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px 17px; margin: 32px 0 12px }
+.gallery figure,.quotes figure { margin: 0 }
+.gallery img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--stone) }
+.gallery figcaption { padding: 8px 0; font-family: var(--display); font-size: 1.2rem }
+.credit { color: var(--muted) }
+.voices { background: #f4f0eb }
+.quotes { display: grid; grid-template-columns: .8fr 1fr 1fr; gap: 36px; margin-top: 34px; align-items: start }
+.rating { display: grid; justify-items: start; gap: 3px }
+.rating strong { font: 3.7rem/1 var(--display) }
+.rating span { color: var(--bronze); letter-spacing: .14em }
+.quotes figure { border-left: 1px solid var(--rule); padding: 12px 0 12px 24px }
+blockquote { font: italic 1.55rem/1.35 var(--display); margin: 0 0 14px }
+.quotes figcaption { color: var(--muted); font-size: .85rem }
+.minimap { grid-column: 1/-1; width: 100%; height: 275px; margin-top: 24px; border: 1px solid var(--rule) }
+@media (max-width: 960px) { .service-grid { grid-template-columns: 1fr 1fr } .contact-dock a span { display: none } }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr }
+  .hero-copy { padding: 32px 5% }
+  .hero h1 { font-size: clamp(3.4rem,13vw,5rem) }
+  .cover img { height: clamp(285px,78vw,450px) }
+  .cover figcaption { left: 5%; right: 5%; bottom: 10px }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 12px }
+  .gallery figure:first-child { grid-column: span 2 }
+  .gallery figure:last-child { grid-column: span 2 }
+  .gallery figcaption { font-size: 1rem }
+  .quotes { grid-template-columns: 1fr; gap: 20px }
+  .contact-dock { inset: auto 0 0; justify-content: stretch; padding-bottom: env(safe-area-inset-bottom); border-width: 1px 0 0 }
+  .contact-dock a { flex: 1; text-align: center }
+  .contact-dock a:last-child { flex: 1.45 }
+  .minimap { margin: 0; height: 240px }
+}
+@media (max-width: 460px) { .service-grid { grid-template-columns: 1fr; gap: 24px } }
