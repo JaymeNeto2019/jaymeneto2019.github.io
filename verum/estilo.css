@@ -47,7 +47,7 @@ em { color: var(--bronze); font-weight: 400 }
 .cover figcaption { padding: 12px 0; border-bottom: 1px solid var(--rule); font: italic 1rem var(--display) }
 .cover figcaption span { float: right; color: var(--muted); font: .69rem/1.6 Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase }
 .about { background: #f3efec; padding-block: clamp(48px,6vw,85px) }
-.spread { display: grid; grid-template-columns: 1fr 2fr; gap: 6%; align-items: baseline }
+.spread { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6%; align-items: center }
 .spread p:not(.label), .details p { color: var(--muted); max-width: 630px; margin-bottom: 0 }
 .section { padding-block: clamp(65px,8vw,120px) }
 .people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,5vw,82px); margin-top: 38px }
@@ -86,7 +86,7 @@ footer { background: #ede8e3; border-top: 1px solid var(--rule); padding: 24px 0
   .label { margin-bottom: 15px }
   .lead { margin: 18px 0 24px }
   .cover img { height: auto; max-height: 540px; aspect-ratio: 1.12; object-position: 50% 26% }
-  .spread { gap: 0 }
+  .spread { gap: 24px }
   .people { gap: 30px; grid-template-columns: 1fr }
   .pair > img { height: auto; aspect-ratio: 1.25; object-position: 50% 34% }
   .details { border: 0; border-top: 1px solid var(--rule); padding: 26px 0 0 }
@@ -150,3 +150,9 @@ blockquote { font: italic 1.55rem/1.35 var(--display); margin: 0 0 14px }
   .minimap { margin: 0; height: 240px }
 }
 @media (max-width: 460px) { .service-grid { grid-template-columns: 1fr; gap: 24px } }
+
+.about-photo { width: 100%; height: auto }
+.cover { overflow: hidden }
+@media (prefers-reduced-motion: no-preference) {
+  .cover img { transform: translateY(var(--photo-offset, 0px)) }
+}

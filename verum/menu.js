@@ -24,3 +24,35 @@ document.addEventListener('keydown', event => {
 });
 mobile.addEventListener('change', syncMenu);
 syncMenu();
+
+const cover = document.querySelector('.cover');
+const header = document.querySelector('header');
+const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+let frame = 0;
+
+function updateCover() {
+  frame = 0;
+  const rect = cover.getBoundingClientRect();
+  const distance = Math.min(rect.height, Math.max(0, header.offsetHeight - rect.top));
+  cover.style.setProperty('--photo-offset', (distance * 0.62).toFixed(1) + 'px');
+}
+
+function scheduleCover() {
+  if (!frame) frame = requestAnimationFrame(updateCover);
+}
+
+function syncMotion() {
+  if (motion.matches) {
+    updateCover();
+    window.addEventListener('scroll', scheduleCover, { passive: true });
+    window.addEventListener('resize', scheduleCover);
+  } else {
+    window.removeEventListener('scroll', scheduleCover);
+    window.removeEventListener('resize', scheduleCover);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    cover.style.removeProperty('--photo-offset');
+  }
+}
+motion.addEventListener('change', syncMotion);
+syncMotion();
