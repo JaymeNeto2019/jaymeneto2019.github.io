@@ -156,3 +156,43 @@ blockquote { font: italic 1.55rem/1.35 var(--display); margin: 0 0 14px }
 @media (prefers-reduced-motion: no-preference) {
   .cover img { transform: translateY(var(--photo-offset, 0px)) }
 }
+
+@media (max-width: 760px) {
+  .bar { min-height: 59px }
+  .bar .logo { width: 74px }
+  .bar > .small { display: none }
+  #menu { min-height: 44px; padding-inline: 16px; border-radius: 30px; background: #f2ede8; font-size: .9rem }
+  .enhanced nav { max-height: 65vh; overflow: auto; box-shadow: 0 10px 16px #30292312 }
+  .enhanced nav a { min-height: 45px; border-bottom: 1px solid var(--stone) }
+  .hero { display: flex; flex-direction: column; align-items: stretch; background: var(--paper) }
+  .hero .cover { order: -1; background: var(--stone) }
+  .hero .cover img { height: clamp(225px,65vw,365px); object-position: center 22% }
+  .hero .cover figcaption { display: none }
+  .hero-copy { position: relative; z-index: 1; margin: -19px 0 0; border-radius: 22px 22px 0 0; padding: 23px 6% 25px; background: var(--ink) }
+  .hero .label { margin-bottom: 8px }
+  .hero h1 { font-size: clamp(2.65rem,10vw,4rem); line-height: 1 }
+  .hero h1 br { display: none }
+  .hero h1 em::before { content: ' ' }
+  .hero .lead { max-width: 38ch; font-size: .94rem; line-height: 1.5; margin: 12px 0 18px }
+  .hero-actions { display: grid }
+  .hero-actions .primary { border-radius: 8px; justify-content: space-between }
+  .hero-actions > a:last-child { display: none }
+  .section,.experience,.about { padding-block: 42px }
+  .section h2,.experience h2,.about h2 { font-size: clamp(2.05rem,8.5vw,3rem) }
+  .service-grid { grid-template-columns: 1fr; gap: 0; margin-top: 22px }
+  .service-grid article { padding: 16px 0 10px; border-top: 1px solid var(--rule) }
+  .service-grid h3 { font-size: 1.45rem }
+  .service-grid p { margin: 6px 0 0; font-size: .95rem }
+  .service-grid a,.person a,.links a { display: inline-flex; align-items: center; min-height: 44px }
+  .gallery { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 7px; margin: 20px 0 8px; scrollbar-color: var(--gold) var(--stone) }
+  .gallery figure { flex: 0 0 85%; scroll-snap-align: start }
+  .gallery img,.about-photo,.people article > img,.pair > img { border-radius: 10px }
+  .gallery figcaption { font-size: 1.16rem }
+  .credit { margin-block: 6px }
+  .people { margin-top: 22px; gap: 22px }
+  .person { padding: 8px 0; gap: 8px }
+  .contact-dock { padding: 6px 4% max(6px,env(safe-area-inset-bottom)); align-items: center; gap: 8px }
+  .contact-dock a { min-height: 44px; display: grid; place-items: center; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-weight: 600 }
+  .contact-dock a:last-child { flex: 2; border-color: #594510 }
+  .foot { gap: 14px; padding-bottom: env(safe-area-inset-bottom) }
+}
